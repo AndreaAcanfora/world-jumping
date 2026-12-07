@@ -21,7 +21,7 @@ World Jumping started in 2018 as a first-person game built on Three.js r71. Vers
 | First or third person | C | Settings |
 | Pause | Esc | II |
 
-Gamepads work too.
+Gamepads work too: left stick to move, right stick to look, A to jump, X or RB for turbo, B or RT for the jetpack, Y for the magic block, Back to switch view, Start to pause.
 
 Each level has a gold, silver and bronze time, coins along the jumps and three hidden gems. Turbo, jetpack and the magic block have limited charges per level.
 
@@ -48,7 +48,7 @@ route([0, 0, 0], 'block-grass-overhang-large', [
 ```bash
 npm install
 npm run dev         # http://localhost:5174
-npm test            # movement, level and medal rules
+npm test            # movement, level, input and medal rules
 npm run typecheck
 npx playwright test # the autopilot finishes every level; menus on desktop and mobile
 ```
