@@ -39,7 +39,7 @@ const DEADZONE = 0.18;
 export class Input {
   sensitivity = 1;
   invertY = false;
-  enabled = false;
+  private active = false;
   readonly touch: boolean;
   onPause: () => void = () => {};
 
@@ -74,6 +74,21 @@ export class Input {
       if (document.pointerLockElement !== canvas && this.enabled && !this.touch) this.onPause();
     });
     if (this.touch) this.buildTouch(touchLayer);
+  }
+
+  /** Off in menus and while paused. Presses made meanwhile (Space on a menu button, a
+   * mouse move) are dropped when play resumes, so they never turn into a jump. */
+  get enabled(): boolean {
+    return this.active;
+  }
+
+  set enabled(on: boolean) {
+    if (on && !this.active) {
+      this.latched.clear();
+      this.lookX = 0;
+      this.lookY = 0;
+    }
+    this.active = on;
   }
 
   private listen<T extends Event>(target: EventTarget, type: string, fn: (e: T) => void): void {
